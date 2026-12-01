@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case studies · CSE1006</title>
+<meta name="description" content="Slides, teacher notes, real case studies and class activities for CSE1006 Software Engineering at Amity University.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213D'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='700' text-anchor='middle' fill='%23F2B544'%3ESE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head><body class="page-cases">
+<header class="top"><a class="brand" href="index.html"><span class="logo">SE</span><span>CSE1006 <b>Software Engineering</b></span></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', document.body.classList.toggle('nav-open'))">☰</button>
+<nav><a href="index.html">Home</a><a href="module-1.html">Module 1</a><a href="module-2.html">Module 2</a><a href="module-3.html">Module 3</a><a href="module-4.html">Module 4</a><a href="module-5.html">Module 5</a><a href="module-6.html">Module 6</a><a href="cases.html" aria-current=page>Cases</a><a href="index.html#downloads">Downloads</a></nav></header>
+<main><section class="hero small"><div class="wrap"><p class="kicker">Case studies and activities</p><h1>44 real cases, one for every lecture</h1>
+<p class="lead">Each case gives what happened, the software engineering lens and two questions for discussion, with its source. Open an activity to see the task, hints and exit check. Case facts are kept short and conservative; check the source before quoting figures in an exam.</p>
+<nav class="chips" aria-label="Modules"><a class="chip" href="#m1">Module 1</a><a class="chip" href="#m2">Module 2</a><a class="chip" href="#m3">Module 3</a><a class="chip" href="#m4">Module 4</a><a class="chip" href="#m5">Module 5</a><a class="chip" href="#m6">Module 6</a></nav></div></section>
+<section class="wrap cases-mod" id="m1"><h2>Module 1 · Introduction to Software Engineering</h2><div class="case-list"><article class="case" id="case-1.1">
+<p class="case-top"><span class="ln">1.1</span><span class="pill teal">Case study · 1985 to 1987</span><span class="lec-t">Software, software engineering and professional ethics</span></p>
+<h3>Therac-25: when software replaced the safety interlock</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>A computer-controlled radiation therapy machine gave <b>massive overdoses</b> in six known accidents in the US and Canada; several patients died.</li><li>Earlier models had <b>hardware interlocks</b>; Therac-25 relied on software checks instead.</li><li>A <b>race condition</b> appeared when experienced operators edited the treatment screen quickly. The machine showed cryptic messages such as &#x27;MALFUNCTION 54&#x27;.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Competence:</b> code reused from older models without fresh safety analysis.</li><li><b>Public interest:</b> early reports from hospitals were doubted by the manufacturer.</li><li><b>Product:</b> no independent review of the software; little testing of the whole system.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which ACM/IEEE principles were broken, and by whom?</li><li>Who should be accountable: the programmer, the manager, or the company?</li></ol></div>
+</div>
+<p class="src">Source: Leveson &amp; Turner, &#x27;An Investigation of the Therac-25 Accidents&#x27;, IEEE Computer, 1993</p>
+<div class="actions tight"><a class="btn small primary" href="module-1.html#l1-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Think-pair-share · 12 min</span> Activity: What would you do?</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Your manager asks you to ship a fintech app on Friday. Testing shows a rare rounding bug that can credit a user Rs 1 extra per 10,000 transactions.</li><li><b>1.</b> Which ACM/IEEE principles are in tension here?</li><li><b>2.</b> List two options and the consequences of each.</li><li><b>3.</b> What would you actually say to the manager?</li></ul></div>
+<div><h4>Hints</h4><ul><li>Think about who is harmed: the public, the client, or your colleagues?</li><li>Is &#x27;rare&#x27; acceptable if the system processes crores of transactions a day?</li><li>Option &#x27;ship and patch&#x27; vs &#x27;delay and document&#x27; vs &#x27;ship with a risk note&#x27;.</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Give the IEEE definition of software engineering in your own words, in one sentence.</p>
+<a class="btn small" href="module-1.html#l1-activity">Present the activity</a></details>
+</article><article class="case" id="case-1.2">
+<p class="case-top"><span class="ln">1.2</span><span class="pill teal">Case study · 2013</span><span class="lec-t">Software quality attributes and key challenges</span></p>
+<h3>Healthcare.gov: the launch that could not take the load</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>The US federal health-insurance website launched on <b>1 October 2013</b> and failed under real traffic. Reports from internal notes say only <b>six people</b> enrolled on day one.</li><li>Dozens of contractors built separate parts; the government agency acted as its own integrator.</li><li>End-to-end testing happened only days before launch.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Efficiency / performance</b> were not verified at real load.</li><li><b>Dependability:</b> the system could not serve users when requested.</li><li><b>Scale and heterogeneity:</b> many sub-systems and legacy government databases had to talk to each other.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which of the four essential attributes failed first?</li><li>Which key challenge (heterogeneity, change, trust, scale) was hardest here?</li></ol></div>
+</div>
+<p class="src">Source: US House Energy &amp; Commerce hearings (2013); US GAO report GAO-14-694 (2014)</p>
+<div class="actions tight"><a class="btn small primary" href="module-1.html#l2-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 12 min</span> Activity: Rank the attributes</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Each group gets one system: <b>(a)</b> UPI payments app, <b>(b)</b> hospital patient-monitoring system, <b>(c)</b> mobile game, <b>(d)</b> university timetable tool.</li><li><b>1.</b> Rank the four essential attributes from most to least important for your system.</li><li><b>2.</b> Name one trade-off you would accept and why.</li><li><b>3.</b> Name the biggest challenge (from the four) for your system.</li></ul></div>
+<div><h4>Look for</h4><ul><li>(a) security and dependability top</li><li>(b) safety-related dependability top; efficiency matters for real-time alarms</li><li>(c) efficiency and acceptability top</li><li>(d) maintainability: rules change every semester</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name two quality attributes that trade off against each other and give an example.</p>
+<a class="btn small" href="module-1.html#l2-activity">Present the activity</a></details>
+</article><article class="case" id="case-1.3">
+<p class="case-top"><span class="ln">1.3</span><span class="pill teal">Case study · 1992</span><span class="lec-t">Socio-technical systems and emergent properties</span></p>
+<h3>London Ambulance Service: a socio-technical failure</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>A new computer-aided dispatch system went live on <b>26 October 1992</b>. Within days calls were lost, ambulances were sent to the wrong places, and response times rose sharply.</li><li>The service went back to partly manual working, then fully manual on 4 November 1992.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>The software assumed <b>perfect, real-time location data</b> from crews and vehicles; real life was messier.</li><li>Staff had little training and <b>did not trust</b> the system.</li><li>The contract went to a low bidder with no similar experience; the timetable was unrealistic.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Draw the socio-technical stack: where did each problem sit?</li><li>Which emergent property failed, and why could no component test have found it?</li></ol></div>
+</div>
+<p class="src">Source: Report of the Inquiry into the London Ambulance Service (South West Thames RHA, 1993)</p>
+<div class="actions tight"><a class="btn small primary" href="module-1.html#l3-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Draw a socio-technical stack</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Pick one: <b>Amity&#x27;s LMS</b>, <b>a hospital OPD token system</b>, or <b>FASTag toll collection</b>.</li><li><b>1.</b> Draw its seven-layer stack, naming one concrete item per layer.</li><li><b>2.</b> Name two emergent properties and the parts they depend on.</li><li><b>3.</b> Describe one change at the Society layer and trace its effect down to the software.</li></ul></div>
+<div><h4>Example (FASTag)</h4><ul><li>Equipment: RFID tags, readers, cameras</li><li>Applications: toll plaza software, bank wallet</li><li>Business process: blacklist handling, recharge</li><li>Society: NHAI rules, double-fee penalty</li><li>Emergent: queue time at the plaza</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Give one example of an emergent property and explain why it is emergent.</p>
+<a class="btn small" href="module-1.html#l3-activity">Present the activity</a></details>
+</article><article class="case" id="case-1.4">
+<p class="case-top"><span class="ln">1.4</span><span class="pill teal">Case study · 2020</span><span class="lec-t">Systems engineering, organisations and legacy systems</span></p>
+<h3>COBOL and the pandemic: legacy systems under stress</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>When COVID-19 lockdowns began, US state unemployment systems faced record claims. Several ran on decades-old <b>COBOL mainframe</b> software.</li><li>In April 2020 the Governor of New Jersey publicly <b>appealed for COBOL programmers</b> to volunteer.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>Business rules lived <b>only in old code</b>; few people could change it.</li><li>Changing benefit rules (new federal programmes) needed fast changes to fragile systems.</li><li>The systems were still <b>business-critical</b>, which is why they had not been replaced.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which legacy components (hardware, support software, data, rules) caused the most pain?</li><li>Would replacing them in 2019 have been the right call?</li></ol></div>
+</div>
+<p class="src">Source: Widely reported, e.g. CNN and The Verge, April 2020</p>
+<div class="actions tight"><a class="btn small primary" href="module-1.html#l4-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 12 min</span> Activity: Should the college replace its exam system?</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Amity&#x27;s 15-year-old exam results system is written in an old language, the original vendor has closed, and only one staff member knows it.</li><li><b>1.</b> List the six legacy components for this system.</li><li><b>2.</b> Give two risks of replacing it and two risks of keeping it.</li><li><b>3.</b> Recommend one action for the next 12 months.</li></ul></div>
+<div><h4>Think about</h4><ul><li>Where do grading rules live today?</li><li>Can you migrate 15 years of marks data safely?</li><li>What happens if the one expert leaves?</li><li>Could you wrap it with a new web front end first?</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name three components of a legacy system and why each makes replacement hard.</p>
+<a class="btn small" href="module-1.html#l4-activity">Present the activity</a></details>
+</article><article class="case" id="case-1.5">
+<p class="case-top"><span class="ln">1.5</span><span class="pill teal">Case study · 2000 to 2005</span><span class="lec-t">Software processes and the SDLC: plan-driven models</span></p>
+<h3>FBI Virtual Case File: big design up front, big failure</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>The FBI set out to replace its paper-based case system. The <b>Virtual Case File</b> project was abandoned in 2005 after about <b>US$170 million</b>.</li><li>Requirements grew to a document of <b>over 800 pages</b> and kept changing after the 9/11 attacks.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>Plan-driven, <b>big-bang</b> delivery: nothing usable until the end.</li><li>Requirements changed faster than the waterfall could absorb.</li><li>Frequent changes of management and no stable architecture.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which waterfall weakness does this case show most clearly?</li><li>Name one condition under which waterfall would have worked here.</li></ol></div>
+</div>
+<p class="src">Source: US DOJ Office of the Inspector General, Audit Report 05-07 (2005)</p>
+<div class="actions tight"><a class="btn small primary" href="module-1.html#l5-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Individual then pairs · 12 min</span> Activity: Waterfall or not?</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>For each project, say whether waterfall/V-model fits and why (one line each):</li><li><b>(a)</b> Firmware for a car&#x27;s airbag controller</li><li><b>(b)</b> A start-up&#x27;s food delivery app</li><li><b>(c)</b> Adding GST fields to an existing invoicing system</li><li><b>(d)</b> An AI chatbot for student queries</li></ul></div>
+<div><h4>Rule of thumb</h4><ul><li>Requirements stable and understood: plan-driven works</li><li>Regulation demands documents and traceability: V-model</li><li>Requirements uncertain or changing fast: iterate (next lecture)</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name Pressman&#x27;s five framework activities in order.</p>
+<a class="btn small" href="module-1.html#l5-activity">Present the activity</a></details>
+</article><article class="case" id="case-1.6">
+<p class="case-top"><span class="ln">1.6</span><span class="pill teal">Case study · 2004 to 2009</span><span class="lec-t">Process iteration: incremental, evolutionary and reuse-based models</span></p>
+<h3>Gmail: five years of incremental &#x27;beta&#x27;</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Google launched Gmail on <b>1 April 2004</b> as an invitation-only beta with 1 GB of storage.</li><li>Features such as chat, labels and offline mode arrived in increments while millions used it.</li><li>The &#x27;beta&#x27; label was removed only in <b>July 2009</b>.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Incremental delivery:</b> the core product (fast search-based email) came first.</li><li><b>Evolutionary:</b> user feedback shaped later increments.</li><li>Invitations controlled <b>load growth</b> while the system scaled.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>What was the &#x27;core product&#x27; in increment 1?</li><li>Why would invitation-only launch reduce risk?</li></ol></div>
+</div>
+<p class="src">Source: Google announcements, 2004 and 2009</p>
+<div class="actions tight"><a class="btn small primary" href="module-1.html#l6-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 12 min</span> Activity: Choose the model</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Recommend a process model for each and justify in two lines:</li><li><b>(a)</b> A new government health ID system with unclear user needs and huge scale</li><li><b>(b)</b> A college fest website needed in 3 weeks</li><li><b>(c)</b> A drone flight controller for defence</li><li><b>(d)</b> An e-commerce site built on Shopify</li></ul></div>
+<div><h4>Options</h4><ul><li>Waterfall · V-model</li><li>Incremental</li><li>Prototyping</li><li>Spiral</li><li>Reuse-oriented</li><li>Combinations are allowed: say how.</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> What is the main difference between the spiral model and the incremental model?</p>
+<a class="btn small" href="module-1.html#l6-activity">Present the activity</a></details>
+</article><article class="case" id="case-1.7">
+<p class="case-top"><span class="ln">1.7</span><span class="pill teal">Case study · 2006 to 2012</span><span class="lec-t">Process activities and the Rational Unified Process</span></p>
+<h3>FBI Sentinel: rescued by iterations</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>The successor to Virtual Case File began in 2006 as a <b>phased</b> contract with a large vendor and ran into delays and cost growth.</li><li>In 2010 the FBI brought it <b>in-house</b>, with a much smaller team working in short iterations.</li><li>Sentinel was deployed to all FBI staff in <b>July 2012</b>.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>Phases with clear <b>milestones</b>, as in RUP, kept progress visible.</li><li>Short <b>iterations</b> inside phases gave working software early.</li><li><b>Managing requirements</b> and controlling change were central.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which RUP best practices does the rescue show?</li><li>Map the project to inception, elaboration, construction and transition.</li></ol></div>
+</div>
+<p class="src">Source: US DOJ Office of the Inspector General, Sentinel status reports (2010 to 2012)</p>
+<div class="actions tight"><a class="btn small primary" href="module-1.html#l7-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Plan a RUP project</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Project: an <b>online hostel room allocation</b> system for Amity.</li><li><b>1.</b> For each RUP phase, write one key activity and its milestone output.</li><li><b>2.</b> Which two risks would you tackle in elaboration?</li><li><b>3.</b> How many construction iterations would you plan and what goes in the first?</li></ul></div>
+<div><h4>Hints</h4><ul><li>Inception: who are the actors? (student, warden, admin)</li><li>Elaboration: biggest risk might be fair allocation rules, or integration with the fee system</li><li>Construction iteration 1: login + room listing</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name the four RUP phases and the milestone at the end of elaboration.</p>
+<a class="btn small" href="module-1.html#l7-activity">Present the activity</a></details>
+</article><article class="case" id="case-1.8">
+<p class="case-top"><span class="ln">1.8</span><span class="pill teal">Case study · 2012</span><span class="lec-t">Computer-Aided Software Engineering (CASE) and module review</span></p>
+<h3>Knight Capital: US$440 million in 45 minutes</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>On <b>1 August 2012</b> a trading firm deployed new code to its servers. One of eight servers <b>was not updated</b>.</li><li>A reused configuration flag re-activated old, dead code on that server, which sent millions of unintended orders.</li><li>The firm lost about <b>US$440 million</b> in 45 minutes and was soon taken over.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Configuration management:</b> a manual deployment with no automated check that all servers matched.</li><li><b>Dead code</b> left in the system for years.</li><li>No automated <b>kill switch</b> or alerting that people acted on in time.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which CASE / tool support would have prevented this?</li><li>Is this a coding failure or a process failure?</li></ol></div>
+</div>
+<p class="src">Source: US SEC order against Knight Capital Americas (2013)</p>
+<div class="actions tight"><a class="btn small primary" href="module-1.html#l8-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">CA-1 practice · 15 min</span> Activity: Short-answer practice</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Answer in 4 to 6 lines each:</li><li><b>1.</b> Why is software maintenance more costly than development? Use the failure-curve idea.</li><li><b>2.</b> Explain emergent properties with two examples.</li><li><b>3.</b> Compare waterfall and spiral models on risk handling.</li><li><b>4.</b> Describe the RUP phases and say why RUP is called iterative and incremental.</li><li><b>5.</b> What is CASE? Classify CASE tools by integration breadth.</li></ul></div>
+<div><h4>Marking cues</h4><ul><li>Q1: change introduces defects; deterioration</li><li>Q2: reliability, security; depend on interactions</li><li>Q3: spiral has explicit risk analysis each loop</li><li>Q4: iterations inside phases; increments across</li><li>Q5: tools, workbenches, environments</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Which process model would you pick for your own semester project, and why?</p>
+<a class="btn small" href="module-1.html#l8-activity">Present the activity</a></details>
+</article></div></section><section class="wrap cases-mod" id="m2"><h2>Module 2 · Requirements</h2><div class="case-list"><article class="case" id="case-2.1">
+<p class="case-top"><span class="ln">2.1</span><span class="pill teal">Case study · 2016</span><span class="lec-t">Software requirements: functional and non-functional</span></p>
+<h3>Pokémon Go: the features worked, the NFRs did not</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Pokémon Go launched in <b>July 2016</b> and became a global hit within days.</li><li>Servers were overwhelmed; players saw crashes and login failures for weeks.</li><li>Google Cloud reported traffic reached about <b>50 times</b> the developer&#x27;s target estimate.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Functional requirements</b> (catch, battle, map) were met.</li><li><b>Non-functional requirements</b> (performance, availability, scalability) set the user experience.</li><li>The load estimate was itself a requirement, and it was wrong.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Write two testable NFRs the team could have set before launch.</li><li>Was the problem in requirements, design or testing?</li></ol></div>
+</div>
+<p class="src">Source: Google Cloud blog, &#x27;Bringing Pokémon GO to life on Google Cloud&#x27; (2016)</p>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l1-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Classify and repair</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Label each as <b>FR</b>, <b>NFR</b> or <b>domain</b>, and rewrite any vague one so it is testable:</li><li><b>1.</b> The canteen staff shall mark an order as ready.</li><li><b>2.</b> The app shall be secure.</li><li><b>3.</b> The app shall work on Android 10 and above.</li><li><b>4.</b> Students shall receive a notification when food is ready.</li><li><b>5.</b> The system shall be available during college hours.</li><li><b>6.</b> Prices shall include FSSAI-mandated veg/non-veg marking.</li></ul></div>
+<div><h4>Answers</h4><ul><li>1 FR · 2 NFR (vague) · 3 NFR · 4 FR · 5 NFR (vague) · 6 domain</li><li>2 → e.g. &#x27;All traffic over HTTPS; OTP login&#x27;</li><li>5 → &#x27;99% availability 8 am to 6 pm, Mon to Sat&#x27;</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Give one functional and one non-functional requirement for an ATM.</p>
+<a class="btn small" href="module-2.html#l1-activity">Present the activity</a></details>
+</article><article class="case" id="case-2.2">
+<p class="case-top"><span class="ln">2.2</span><span class="pill teal">Case study · 2018 to 2020</span><span class="lec-t">NFR types, metrics, and user vs system requirements</span></p>
+<h3>British Airways: a security NFR with a legal price</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>In 2018 attackers diverted BA website traffic to a fake site and stole customer data, including payment card details, of <b>hundreds of thousands</b> of customers.</li><li>In October 2020 the UK regulator fined BA <b>£20 million</b> under GDPR.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>Security is a <b>product NFR</b>; data protection law makes it an <b>external</b> requirement too.</li><li>Measurable controls (multi-factor authentication, script integrity checks) were missing.</li><li>India&#x27;s <b>DPDP Act 2023</b> creates similar obligations here.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Classify the requirements involved: product, organisational or external?</li><li>Rewrite &#x27;the site shall be secure&#x27; as three verifiable requirements.</li></ol></div>
+</div>
+<p class="src">Source: UK Information Commissioner&#x27;s Office, penalty notice to British Airways (October 2020)</p>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l2-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 3 · 12 min</span> Activity: Two levels for one feature</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Feature: <b>&#x27;Students can see how long the queue is before ordering.&#x27;</b></li><li><b>1.</b> Write it as one user requirement.</li><li><b>2.</b> Break it into 3 or 4 system requirements.</li><li><b>3.</b> Add one product NFR and one external NFR with metrics.</li></ul></div>
+<div><h4>Checklist</h4><ul><li>Does each system requirement use &#x27;shall&#x27;?</li><li>Is each testable on its own?</li><li>Did you avoid saying how (no tech names)?</li><li>Does each NFR have a number?</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name the three families of non-functional requirement and give one example of each.</p>
+<a class="btn small" href="module-2.html#l2-activity">Present the activity</a></details>
+</article><article class="case" id="case-2.3">
+<p class="case-top"><span class="ln">2.3</span><span class="pill teal">Case study · 2018</span><span class="lec-t">Writing requirements: natural language, structured forms and use cases</span></p>
+<h3>Hawaii false missile alert: the missing alternate flow</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>On <b>13 January 2018</b>, during a drill, a live alert went out to phones across Hawaii: &#x27;BALLISTIC MISSILE THREAT INBOUND... THIS IS NOT A DRILL.&#x27;</li><li>The interface placed drill and live options close together, with no strong confirmation.</li><li>There was <b>no ready-made correction message</b>; the retraction reached phones about <b>38 minutes</b> later.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>The use case &#x27;send alert&#x27; lacked an <b>alternate flow</b>: &#x27;alert sent in error&#x27;.</li><li>A usability NFR (clear separation of test and live actions) was never stated.</li><li>Scenario-based requirements would have asked: &#x27;What can go wrong?&#x27;</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Write the missing alternate flow for &#x27;Send emergency alert&#x27;.</li><li>Add one usability requirement with a measure.</li></ol></div>
+</div>
+<p class="src">Source: US Federal Communications Commission, investigation report (January 2018)</p>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l3-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 14 min</span> Activity: Write a use case</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Choose <b>Mark order ready</b> (actor: kitchen staff) or <b>Update menu</b> (actor: admin).</li><li><b>1.</b> Fill the template: actor, pre-condition, main flow (4 to 6 steps), 2 alternate flows, post-condition.</li><li><b>2.</b> Add the use case to the class use-case diagram on the board.</li><li><b>3.</b> Write one structured-form system requirement it implies.</li></ul></div>
+<div><h4>Template</h4><ul><li>Use case name</li><li>Primary / secondary actors</li><li>Pre-condition</li><li>Main success scenario (numbered)</li><li>Alternate flows (2a, 4a...)</li><li>Post-condition</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> What is the difference between &lt;&lt;include&gt;&gt; and &lt;&lt;extend&gt;&gt;?</p>
+<a class="btn small" href="module-2.html#l3-activity">Present the activity</a></details>
+</article><article class="case" id="case-2.4">
+<p class="case-top"><span class="ln">2.4</span><span class="pill teal">Case study · 1999</span><span class="lec-t">The software requirements document (SRS)</span></p>
+<h3>Mars Climate Orbiter: the spec said metric</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>NASA&#x27;s Mars Climate Orbiter was lost on <b>23 September 1999</b> as it entered Mars orbit far too low.</li><li>The <b>interface specification</b> required thrust data in newton-seconds. Ground software from a contractor produced <b>pound-force seconds</b>.</li><li>Mission cost: about <b>US$327 million</b>.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>The SRS / interface spec was <b>correct</b>; the delivered software did not conform to it.</li><li>Nobody checked that the requirement was <b>verified</b> across the interface.</li><li>Small anomalies in the trajectory were noticed but not escalated.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which SRS characteristic (verifiable, traceable...) would have caught this?</li><li>Write one test that verifies this requirement.</li></ol></div>
+</div>
+<p class="src">Source: NASA Mars Climate Orbiter Mishap Investigation Board, Phase I Report (1999)</p>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l4-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 15 min</span> Activity: Critique an SRS excerpt</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Read this excerpt from a canteen app SRS:</li><li>&#x27;3.1.2 The system shall allow ordering. Orders should be fast. The database shall use MySQL. The system shall support all payment methods. Staff can see orders.&#x27;</li><li><b>1.</b> Find at least five violations of the IEEE characteristics.</li><li><b>2.</b> Rewrite 3.1.2 as three well-formed requirements with IDs.</li><li><b>3.</b> Which section of the SRS should &#x27;MySQL&#x27; go in, if anywhere?</li></ul></div>
+<div><h4>Violations to find</h4><ul><li>&#x27;Ordering&#x27; is ambiguous</li><li>&#x27;Fast&#x27; is not verifiable</li><li>MySQL is design, not requirement</li><li>&#x27;All payment methods&#x27; is incomplete / not verifiable</li><li>&#x27;Can&#x27; vs &#x27;shall&#x27; inconsistent; no IDs: not traceable</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> List four characteristics of a good SRS.</p>
+<a class="btn small" href="module-2.html#l4-activity">Present the activity</a></details>
+</article><article class="case" id="case-2.5">
+<p class="case-top"><span class="ln">2.5</span><span class="pill teal">Case study · 2002 to 2011</span><span class="lec-t">Requirements engineering processes and feasibility studies</span></p>
+<h3>NHS National Programme for IT: feasibility ignored</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>The UK launched the world&#x27;s largest civilian IT programme to give every NHS patient an electronic record.</li><li>It was <b>dismantled in 2011</b>; reported costs ran to around <b>£10 billion</b>.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Operational feasibility:</b> a central system was imposed on hospitals with different workflows; clinicians were little involved.</li><li><b>Schedule feasibility:</b> very ambitious national timescales.</li><li><b>Technical feasibility:</b> integrating many local systems was underestimated.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Rate the programme on each TELOS dimension at the start.</li><li>What would a small pilot have revealed?</li></ol></div>
+</div>
+<p class="src">Source: UK National Audit Office reports; House of Commons Public Accounts Committee (2011, 2013)</p>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l5-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 12 min</span> Activity: Mini feasibility study</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>System: <b>Smart attendance using face recognition</b> in Amity classrooms.</li><li><b>1.</b> Write one finding for each TELOS dimension.</li><li><b>2.</b> Identify three stakeholders and one concern each.</li><li><b>3.</b> Recommend: proceed, proceed with changes, or stop?</li></ul></div>
+<div><h4>Prompts</h4><ul><li>Technical: lighting, camera angles, 60+ faces</li><li>Legal: biometric data under DPDP Act</li><li>Operational: faculty workflow, proxy attempts</li><li>Economic: cameras per room vs time saved</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name the five TELOS feasibility types.</p>
+<a class="btn small" href="module-2.html#l5-activity">Present the activity</a></details>
+</article><article class="case" id="case-2.6">
+<p class="case-top"><span class="ln">2.6</span><span class="pill teal">Case study · 1990s research</span><span class="lec-t">Requirements elicitation and analysis</span></p>
+<h3>Air traffic control: what ethnography found</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Researchers at Lancaster University <b>observed UK air traffic controllers</b> at work before a new system was designed.</li><li>Controllers used <b>paper flight strips</b> in a shared rack. Moving and marking strips let the team see each other&#x27;s workload at a glance.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>Interviews alone missed this: controllers did not think to mention it.</li><li>A design that removed the strips would have broken <b>team awareness</b>, an implicit requirement.</li><li>Sommerville uses this study to show the value of <b>ethnography</b>.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Name a tacit requirement you would find only by watching the canteen at lunchtime.</li><li>When is ethnography too slow or too costly?</li></ol></div>
+</div>
+<p class="src">Source: Hughes, Randall &amp; Shapiro, ATC ethnography studies (Lancaster); discussed in Sommerville, Ch 4</p>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l6-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Role play · 15 min</span> Activity: Interview the canteen owner</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Groups of 3: one <b>interviewer</b>, one <b>canteen owner</b>, one <b>note-taker</b>. Owners read the secret brief on the side panel only.</li><li><b>1.</b> Interviewer: 6 minutes, mix closed and open questions.</li><li><b>2.</b> Note-taker: list requirements heard, classify FR/NFR.</li><li><b>3.</b> Group: MoSCoW-rank your list.</li></ul></div>
+<div><h4>Owner&#x27;s secret brief</h4><ul><li>You lose money on unpicked orders: want no refunds after 10 min.</li><li>You hate tablets but your son uses one.</li><li>Rush is 11:00 to 11:20 and 1:00 to 1:40.</li><li>GST bills must be printable.</li><li>Do not mention any of this unless asked.</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name two elicitation techniques and one weakness of each.</p>
+<a class="btn small" href="module-2.html#l6-activity">Present the activity</a></details>
+</article><article class="case" id="case-2.7">
+<p class="case-top"><span class="ln">2.7</span><span class="pill teal">Case study · 1990s</span><span class="lec-t">Requirements validation and requirements management</span></p>
+<h3>Denver airport baggage system: requirements kept changing</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Denver International Airport planned an automated baggage system for the <b>whole airport</b>, a scope added after construction was under way.</li><li>Testing showed jammed carts and mangled bags. The opening slipped by about <b>16 months</b>, at roughly <b>US$1 million a day</b>.</li><li>The system was scaled back, and finally abandoned in 2005.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Volatile requirements</b> were accepted late, without impact analysis.</li><li>No change-management process matched the scale of the changes.</li><li>Software, mechanics and construction were tightly coupled.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which requirement changes should a change board have refused?</li><li>What would a traceability matrix have shown when scope grew?</li></ol></div>
+</div>
+<p class="src">Source: de Neufville (1994); Montealegre &amp; Keil, MIS Quarterly (2000)</p>
+<div class="actions tight"><a class="btn small primary" href="module-2.html#l7-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">CA-1 practice · 15 min</span> Activity: Module 2 short answers</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Answer in 4 to 6 lines each:</li><li><b>1.</b> Differentiate functional and non-functional requirements with two examples each.</li><li><b>2.</b> Explain user requirements and system requirements with an example.</li><li><b>3.</b> Describe the structure of an SRS document.</li><li><b>4.</b> What is a feasibility study? Explain its types.</li><li><b>5.</b> Explain requirements validation techniques and requirements traceability.</li></ul></div>
+<div><h4>Marking cues</h4><ul><li>Q1: definition + 2 examples each</li><li>Q2: audience and detail differ</li><li>Q3: IEEE sections 1 to 3 at minimum</li><li>Q4: TELOS + output (report)</li><li>Q5: reviews, prototyping, tests; matrix</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> What is the difference between requirements validation and verification?</p>
+<a class="btn small" href="module-2.html#l7-activity">Present the activity</a></details>
+</article></div></section><section class="wrap cases-mod" id="m3"><h2>Module 3 · Critical Systems, Architecture &amp; Agile</h2><div class="case-list"><article class="case" id="case-3.1">
+<p class="case-top"><span class="ln">3.1</span><span class="pill teal">Case study · 2018 to 2019</span><span class="lec-t">Critical systems and dependability</span></p>
+<h3>Boeing 737 MAX: a safety-critical software design</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Two 737 MAX crashes, <b>Lion Air 610</b> (October 2018) and <b>Ethiopian 302</b> (March 2019), killed <b>346 people</b>.</li><li>Software called <b>MCAS</b> pushed the nose down based on a <b>single angle-of-attack sensor</b>; faulty readings triggered it repeatedly.</li><li>Pilots had not been told about MCAS. The fleet was grounded worldwide for about 20 months.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>A <b>safety-critical</b> function depended on one sensor: no redundancy.</li><li>Hazard analysis underestimated the effect of repeated activation.</li><li>Commercial pressure shaped design and training decisions.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which dependability property failed: availability, reliability, safety or security?</li><li>What would a safe state have been when the sensors disagreed?</li></ol></div>
+</div>
+<p class="src">Source: US House Committee on Transportation final report (2020); Indonesian KNKT and Ethiopian investigation reports</p>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l1-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Analyse a critical system</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Pick: <b>railway signalling</b>, <b>ATM network</b>, or <b>ICU ventilator</b>.</li><li><b>1.</b> Which type of critical system is it? Could it be more than one?</li><li><b>2.</b> Rank the four dependability properties for it and justify the top one.</li><li><b>3.</b> Give one failure caused by software and one caused by an operator.</li></ul></div>
+<div><h4>Prompts</h4><ul><li>What is the cost of one hour of downtime?</li><li>Who is harmed: users, the business, the public?</li><li>What is the safe state if the software fails?</li><li>Example: signals default to RED on failure</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name the three types of critical system with one example each.</p>
+<a class="btn small" href="module-3.html#l1-activity">Present the activity</a></details>
+</article><article class="case" id="case-3.2">
+<p class="case-top"><span class="ln">3.2</span><span class="pill teal">Case study · 2017</span><span class="lec-t">Availability, reliability, safety and security</span></p>
+<h3>AWS S3 outage: one typo, four hours</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>On <b>28 February 2017</b> an engineer ran a routine command to remove a few servers from Amazon S3 in one US region.</li><li>A <b>typo</b> removed a much larger set. S3 in that region was unavailable for about <b>four hours</b>, taking many websites with it.</li><li>Even AWS&#x27;s own status page depended on S3.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Availability</b> depends on operators as well as code: human error is a failure source.</li><li>Recovery took long because the system had not been fully restarted for years.</li><li>Fixes: tools that refuse to remove too much capacity at once (<b>fault avoidance</b>).</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Compute availability for a 4-hour outage in one year.</li><li>Classify the fixes as fault avoidance, detection or tolerance.</li></ol></div>
+</div>
+<p class="src">Source: AWS, &#x27;Summary of the Amazon S3 Service Disruption in the Northern Virginia Region&#x27; (2017)</p>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l2-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 3 · 12 min</span> Activity: Compute and design</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li><b>1.</b> A UPI switch has MTTF = 2,000 hours and MTTR = 2 hours. Compute availability. How many hours of downtime per year?</li><li><b>2.</b> Which reliability metric fits: (a) airbag deployment, (b) a web search service, (c) a CNC machine running 8-hour shifts?</li><li><b>3.</b> For an <b>elevator controller</b>, name one hazard and one way each to avoid it, detect it, and limit damage.</li></ul></div>
+<div><h4>Answers</h4><ul><li>1: 2000/2002 = 99.9%; ~8.75 h/year</li><li>2: (a) POFOD (b) AVAIL or ROCOF (c) MTTF</li><li>3: hazard = doors open while moving; avoid: interlock; detect: door sensor; limit: emergency brake</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Explain the difference between a fault, an error and a failure.</p>
+<a class="btn small" href="module-3.html#l2-activity">Present the activity</a></details>
+</article><article class="case" id="case-3.3">
+<p class="case-top"><span class="ln">3.3</span><span class="pill teal">Case study · 2023</span><span class="lec-t">Architectural design decisions</span></p>
+<h3>Prime Video: from microservices back to a monolith</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Amazon&#x27;s Prime Video team built a video-quality monitoring service from <b>serverless, distributed components</b>.</li><li>At scale, passing data between components was slow and costly.</li><li>They moved it into a <b>single process</b>, and reported cutting infrastructure cost by about <b>90%</b>.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>Architecture follows <b>NFRs</b>: here cost and performance beat fine-grained flexibility.</li><li>Communication between components is a performance cost (Sommerville&#x27;s rule: localise critical operations).</li><li>&#x27;Microservices&#x27; is a choice, not a default.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which NFR drove each version of the architecture?</li><li>When would the distributed design still be the better choice?</li></ol></div>
+</div>
+<p class="src">Source: Prime Video Tech blog, &#x27;Scaling up the Prime Video audio/video monitoring service&#x27; (March 2023)</p>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l3-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 10 min</span> Activity: Architecture for a hospital token system</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Patients get a token at reception, see their number on a TV display, and doctors call the next token from their room.</li><li><b>1.</b> Draw a box-and-line diagram with 5 to 7 components.</li><li><b>2.</b> Which two NFRs matter most? How do they shape your diagram?</li><li><b>3.</b> Describe your design in two of the 4+1 views.</li></ul></div>
+<div><h4>Hints</h4><ul><li>Components: reception app, doctor app, display, server, database, SMS gateway</li><li>NFRs: availability (OPD cannot stop), usability for elderly patients</li><li>Redundancy: what if the server is down?</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name the five views of the 4+1 model.</p>
+<a class="btn small" href="module-3.html#l3-activity">Present the activity</a></details>
+</article><article class="case" id="case-3.4">
+<p class="case-top"><span class="ln">3.4</span><span class="pill teal">Case study · 2016 onward</span><span class="lec-t">System organisation: repository, client-server, layered</span></p>
+<h3>UPI: a hub-and-spoke client-server design</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>NPCI launched the <b>Unified Payments Interface</b> in 2016. Banks and payment apps (PhonePe, Google Pay, Paytm and others) connect through NPCI&#x27;s <b>central switch</b>.</li><li>By 2023 UPI handled <b>over 10 billion transactions a month</b>.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Client-server</b> at national scale: apps are clients; banks and NPCI provide services.</li><li>Inside each bank: <b>layered</b> systems, with core banking in the inner layer.</li><li>A standard interface lets new apps join without changing every bank.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Draw UPI&#x27;s organisation: which parts are clients, servers, layers?</li><li>What happens to availability if the central switch fails?</li></ol></div>
+</div>
+<p class="src">Source: NPCI product statistics and UPI documentation (npci.org.in)</p>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l4-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Which organisation fits?</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Choose the best system organisation and justify in two lines:</li><li><b>(a)</b> A compiler toolchain (editor, parser, analyser, code generator) sharing a symbol table</li><li><b>(b)</b> A food delivery platform used by millions of phones</li><li><b>(c)</b> A banking app needing strong security around customer data</li><li><b>(d)</b> A college library catalogue used from department PCs</li></ul></div>
+<div><h4>Expected</h4><ul><li>(a) repository</li><li>(b) client-server (multi-tier / microservices)</li><li>(c) layered, inside a client-server deployment</li><li>(d) client-server with a central database</li><li>Real systems combine styles.</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Give one advantage and one disadvantage of the repository model.</p>
+<a class="btn small" href="module-3.html#l4-activity">Present the activity</a></details>
+</article><article class="case" id="case-3.5">
+<p class="case-top"><span class="ln">3.5</span><span class="pill teal">Case study · 1997</span><span class="lec-t">Modular decomposition styles and control styles</span></p>
+<h3>Mars Pathfinder: priority inversion on Mars</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>After landing in <b>July 1997</b>, NASA&#x27;s Pathfinder spacecraft began <b>resetting itself</b> repeatedly.</li><li>A low-priority task held a shared resource needed by a high-priority task, while a medium-priority task kept running: <b>priority inversion</b> in the real-time OS.</li><li>Engineers reproduced it on Earth and fixed it by remotely enabling <b>priority inheritance</b>.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>An <b>interrupt-driven, real-time</b> control style is fast but hard to validate.</li><li>The watchdog reset was a <b>fault-tolerance</b> mechanism that kept the mission safe.</li><li>Good diagnostics (trace logging) made a remote fix possible.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Why is this problem hard to find by testing?</li><li>Which control model would have avoided it, and at what cost?</li></ol></div>
+</div>
+<p class="src">Source: Glenn Reeves (JPL), &#x27;What really happened on Mars?&#x27; (1997)</p>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l5-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 12 min</span> Activity: Design the canteen app&#x27;s control</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li><b>1.</b> Decompose the API server into objects (at least 5) <b>or</b> describe order processing as a pipeline (at least 4 stages).</li><li><b>2.</b> Choose a control style for: (a) the payment flow, (b) the kitchen display updates, (c) a smoke-sensor alarm in the kitchen.</li><li><b>3.</b> Justify each choice in one line.</li></ul></div>
+<div><h4>Likely answers</h4><ul><li>Objects: Student, Order, Cart, MenuItem, Payment, Token</li><li>Pipeline: validate → price → pay → confirm → notify</li><li>(a) call-return or manager</li><li>(b) broadcast (publish-subscribe)</li><li>(c) interrupt-driven</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name two centralised and two event-driven control models.</p>
+<a class="btn small" href="module-3.html#l5-activity">Present the activity</a></details>
+</article><article class="case" id="case-3.6">
+<p class="case-top"><span class="ln">3.6</span><span class="pill teal">Case study · late 2013</span><span class="lec-t">Rapid software development: agile methods</span></p>
+<h3>Healthcare.gov rescue: agile under pressure</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>After the failed launch (Lecture 1.2), a small <b>&#x27;tech surge&#x27;</b> team joined in October 2013.</li><li>They held short daily stand-ups, built <b>monitoring dashboards</b>, and fixed the worst problems first.</li><li>By December the site handled far more users. The experience led to the <b>US Digital Service</b> in 2014.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Individuals and interactions</b> over process: a small empowered team.</li><li><b>Responding to change:</b> priorities re-set every day from live data.</li><li><b>Working software:</b> frequent small fixes in production.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which agile values does the rescue show?</li><li>Could the original project have been agile? What stood in the way?</li></ol></div>
+</div>
+<p class="src">Source: Time magazine, &#x27;Obama&#x27;s Trauma Team&#x27; (2014); US Digital Service history</p>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l6-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 5 · 12 min</span> Activity: Plan a sprint</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Your team builds the canteen app in 2-week sprints. Product backlog (story points in brackets):</li><li>Menu browsing (3) · Cart (5) · UPI payment (8) · Order status (5) · Notifications (3) · Order history (2) · Ratings (2) · Admin menu editor (5)</li><li><b>1.</b> Assign roles in your group.</li><li><b>2.</b> Your velocity is 16 points. Choose the Sprint 1 backlog and state the sprint goal.</li><li><b>3.</b> Name one risk you would raise at the daily scrum.</li></ul></div>
+<div><h4>Guidance</h4><ul><li>Sprint goal = a usable outcome, not a list</li><li>e.g. &#x27;A student can order and pay for food&#x27;</li><li>3 + 5 + 8 = 16 is one answer</li><li>Dependencies: payment needs cart</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name the three Scrum roles and one responsibility of each.</p>
+<a class="btn small" href="module-3.html#l6-activity">Present the activity</a></details>
+</article><article class="case" id="case-3.7">
+<p class="case-top"><span class="ln">3.7</span><span class="pill teal">Case study · 1996 to 2000</span><span class="lec-t">Extreme Programming (XP)</span></p>
+<h3>Chrysler C3: where XP was born</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Kent Beck led a payroll project at Chrysler, the <b>Comprehensive Compensation (C3)</b> system, and used it to shape <b>Extreme Programming</b>.</li><li>Practices such as pair programming, test-first, and an on-site customer were used daily.</li><li>The system went live for part of the workforce, but the project was <b>cancelled in 2000</b> after a merger.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>XP practices produced working, well-tested software early.</li><li>The project still depended on <b>business support</b>: no method guarantees that.</li><li>Honest lesson: XP improves engineering, not organisational politics.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which XP practices made C3 different from a waterfall payroll project?</li><li>Does cancellation mean XP failed?</li></ol></div>
+</div>
+<p class="src">Source: Beck, &#x27;Extreme Programming Explained&#x27; (1999); C3 project accounts by Beck and Jeffries</p>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l7-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 14 min</span> Activity: Try test-first on paper</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Story: <b>&#x27;Orders placed after 10:50 am are scheduled for the 1:00 pm break.&#x27;</b></li><li><b>1.</b> Driver writes 3 test cases (input time → expected slot). Navigator checks edge cases.</li><li><b>2.</b> Swap roles. Write pseudo-code for slot_for(time) that passes all tests.</li><li><b>3.</b> Suggest one refactoring.</li></ul></div>
+<div><h4>Edge cases to consider</h4><ul><li>Exactly 10:50</li><li>After the 1:00 pm break</li><li>Before the canteen opens</li><li>Invalid input</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> List any four XP practices.</p>
+<a class="btn small" href="module-3.html#l7-activity">Present the activity</a></details>
+</article><article class="case" id="case-3.8">
+<p class="case-top"><span class="ln">3.8</span><span class="pill teal">Case study · 2020</span><span class="lec-t">Rapid application development and software prototyping</span></p>
+<h3>Aarogya Setu: rapid development in a pandemic</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>India&#x27;s contact-tracing app launched on <b>2 April 2020</b>, built in weeks by NIC with volunteers from industry.</li><li>It passed <b>100 million installs</b> in about 40 days.</li><li>Privacy concerns led the government to <b>open-source</b> the code in May 2020.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>RAD:</b> time-boxed, built on existing components (Bluetooth, GPS, cloud).</li><li>Speed came first; requirements such as privacy were addressed <b>after</b> release.</li><li>Fits evolutionary delivery: features and policies changed in later versions.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>What did the team trade away for speed?</li><li>Which parts would you have prototyped first?</li></ol></div>
+</div>
+<p class="src">Source: Government of India press releases (PIB), April to May 2020; Aarogya Setu GitHub repository</p>
+<div class="actions tight"><a class="btn small primary" href="module-3.html#l8-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">CA-2 practice · 15 min</span> Activity: Module 3 short answers</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Answer in 4 to 6 lines each:</li><li><b>1.</b> Explain the dimensions of dependability with the insulin pump as an example.</li><li><b>2.</b> Compute availability for MTTF = 400 h, MTTR = 4 h, and explain POFOD.</li><li><b>3.</b> Compare repository, client-server and layered organisation.</li><li><b>4.</b> Explain centralised and event-driven control styles.</li><li><b>5.</b> Compare Scrum and XP; explain throwaway vs evolutionary prototyping.</li></ul></div>
+<div><h4>Marking cues</h4><ul><li>Q1: availability, reliability, safety, security</li><li>Q2: 400/404 = 99.0%</li><li>Q3: one pro and con each</li><li>Q4: call-return, manager; broadcast, interrupt</li><li>Q5: framework vs practices; discard vs evolve</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> In one sentence: when would you choose RAD over Scrum?</p>
+<a class="btn small" href="module-3.html#l8-activity">Present the activity</a></details>
+</article></div></section><section class="wrap cases-mod" id="m4"><h2>Module 4 · Verification, Validation &amp; Testing</h2><div class="case-list"><article class="case" id="case-4.1">
+<p class="case-top"><span class="ln">4.1</span><span class="pill teal">Case study · 1999 to 2019</span><span class="lec-t">Verification and validation: concepts and planning</span></p>
+<h3>Post Office Horizon: when &#x27;the computer is always right&#x27;</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>The UK Post Office used Fujitsu&#x27;s <b>Horizon</b> accounting system in its branches.</li><li>Shortfalls shown by Horizon led to the prosecution of <b>more than 900</b> sub-postmasters between 1999 and 2015.</li><li>In 2019 the High Court found Horizon had <b>bugs, errors and defects</b> that could cause such shortfalls. Many convictions have since been quashed.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Validation failure:</b> nobody asked whether the system met users&#x27; real needs or behaved correctly in the field.</li><li>Evidence of defects was not acted on; data was trusted over people.</li><li>An <b>ethics</b> failure as much as a technical one.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which V&amp;V activity could have revealed the defects early?</li><li>What does &#x27;confidence&#x27; in a system mean when lives are affected by its output?</li></ol></div>
+</div>
+<p class="src">Source: Bates v Post Office Ltd (No 6), Horizon Issues judgment, High Court (2019)</p>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l1-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Verification or validation?</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Classify each activity as <b>verification</b> or <b>validation</b>, and <b>static</b> or <b>dynamic</b>:</li><li><b>1.</b> Checking the code follows the coding standard</li><li><b>2.</b> A student uses the canteen app beta and says the flow is confusing</li><li><b>3.</b> Running unit tests for Cart.add()</li><li><b>4.</b> Reviewing the SRS with the canteen owner</li><li><b>5.</b> Load-testing the API against the 5-second NFR</li><li><b>6.</b> Reviewing the design against the SRS</li></ul></div>
+<div><h4>Answers</h4><ul><li>1 verification, static</li><li>2 validation, dynamic</li><li>3 verification, dynamic</li><li>4 validation, static</li><li>5 verification, dynamic (checks the spec&#x27;d NFR)</li><li>6 verification, static</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> In one line each: what is verification, and what is validation?</p>
+<a class="btn small" href="module-4.html#l1-activity">Present the activity</a></details>
+</article><article class="case" id="case-4.2">
+<p class="case-top"><span class="ln">4.2</span><span class="pill teal">Case study · 2012 to 2014</span><span class="lec-t">Software inspections and reviews</span></p>
+<h3>Heartbleed: one missing check, two years unseen</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>A bug in <b>OpenSSL</b>, used by a large share of web servers, let attackers read up to 64 KB of server memory per request, including private keys.</li><li>The code was added in a 2012 release and disclosed in <b>April 2014</b>.</li><li>The missing piece: a <b>bounds check</b> on a length field sent by the client.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>The change passed <b>code review</b>, but by very few reviewers in an under-funded project.</li><li>A checklist item (&#x27;Are all input lengths validated?&#x27;) targets exactly this fault class.</li><li>Led to new funding for critical open-source projects.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which inspection checklist category covers this defect?</li><li>Why are reviews weaker when one or two volunteers maintain critical code?</li></ol></div>
+</div>
+<p class="src">Source: CVE-2014-0160; heartbleed.com; OpenSSL security advisory (April 2014)</p>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l2-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 15 min</span> Activity: Run a mini inspection</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Inspect this Python function using the checklist on the right. One person is the reader, one the scribe.</li><li class="code-li"><code class="ln-code">def avg_marks(marks):</code><br><code class="ln-code">total = 0</code><br><code class="ln-code">for i in range(1, len(marks)):</code><br><code class="ln-code">total += marks[i]</code><br><code class="ln-code">return total / len(marks)</code></li><li>Log each defect: line, type, severity.</li></ul></div>
+<div><h4>Checklist</h4><ul><li><b>Data faults:</b> variables initialised? constants named?</li><li><b>Control faults:</b> loop bounds correct? off-by-one?</li><li><b>Input/output:</b> all inputs used? empty input handled?</li><li><b>Interface faults:</b> right types and order?</li><li><b>Exception management:</b> all errors handled?</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name the five roles in a formal inspection.</p>
+<a class="btn small" href="module-4.html#l2-activity">Present the activity</a></details>
+</article><article class="case" id="case-4.3">
+<p class="case-top"><span class="ln">4.3</span><span class="pill teal">Case study · 2014</span><span class="lec-t">Automated static analysis</span></p>
+<h3>Apple &#x27;goto fail&#x27;: a line that static analysis can spot</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>In February 2014 Apple patched iOS and macOS. A <b>duplicated line</b> &#x27;goto fail;&#x27; in its SSL code made a signature check always skip.</li><li>Connections that should have been rejected were accepted, allowing <b>man-in-the-middle</b> attacks.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>The lines after the duplicate became <b>unreachable code</b>, a control fault that compilers and static analysers can warn about.</li><li>Missing braces around the &#x27;if&#x27; made the mistake easy to miss in review.</li><li>A unit test with a bad certificate would also have caught it.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which stage of static analysis reports unreachable code?</li><li>Which coding standard rule would have prevented it?</li></ol></div>
+</div>
+<p class="src">Source: Apple security update iOS 7.0.6 (February 2014); widely analysed, e.g. by A. Langley (ImperialViolet blog)</p>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l3-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 10 min</span> Activity: Be the static analyser</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Find every fault a static analyser would report and classify it:</li><li class="code-li"><code class="ln-code">int sum(int a[], int n) {</code><br><code class="ln-code">int s, i, unused;</code><br><code class="ln-code">for (i = 0; i &lt;= n; i++) s += a[i];</code><br><code class="ln-code">return s;</code><br><code class="ln-code">s = 0;</code><br><code class="ln-code">}</code></li></ul></div>
+<div><h4>Answers</h4><ul><li>s used before initialisation (data)</li><li>&#x27;unused&#x27; declared but never used (data)</li><li>s = 0 after return is unreachable (control)</li><li>i &lt;= n reads past the array end (storage; tools may flag it)</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name three stages of automated static analysis.</p>
+<a class="btn small" href="module-4.html#l3-activity">Present the activity</a></details>
+</article><article class="case" id="case-4.4">
+<p class="case-top"><span class="ln">4.4</span><span class="pill teal">Case study · 1996</span><span class="lec-t">Software testing: development testing and component testing</span></p>
+<h3>Ariane 5 Flight 501: a reused component</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>On <b>4 June 1996</b> the first Ariane 5 rocket broke up about <b>37 seconds</b> after launch.</li><li>Inertial reference software, <b>reused from Ariane 4</b>, converted a 64-bit floating-point value to a 16-bit integer. Ariane 5&#x27;s faster trajectory made it <b>overflow</b>.</li><li>The backup unit, running the same code, failed in the same way.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>The component was never <b>re-tested</b> against Ariane 5 flight data.</li><li>An <b>interface misunderstanding:</b> assumptions valid for one system were invalid for another.</li><li>The failing function was not even needed after lift-off.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which interface error type is this?</li><li>Design one test that would have exposed the fault.</li></ol></div>
+</div>
+<p class="src">Source: Ariane 501 Inquiry Board report (J.-L. Lions, July 1996)</p>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l4-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Test the payment component</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>PaymentService.pay(order_id, amount) calls the UPI gateway and updates the order.</li><li><b>1.</b> Write 5 unit tests (input, expected result) including error cases.</li><li><b>2.</b> Design a <b>stub</b> for the UPI gateway: what responses should it be able to return?</li><li><b>3.</b> Name one interface misunderstanding that could occur between PaymentService and Order.</li></ul></div>
+<div><h4>Hints</h4><ul><li>Amount 0? Negative? Very large?</li><li>Order ID that does not exist?</li><li>Gateway: success, failure, timeout, duplicate callback</li><li>Amount in rupees vs paise?</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> What is the difference between a stub and a driver?</p>
+<a class="btn small" href="module-4.html#l4-activity">Present the activity</a></details>
+</article><article class="case" id="case-4.5">
+<p class="case-top"><span class="ln">4.5</span><span class="pill teal">Case study · 2008</span><span class="lec-t">System testing: integration, release and performance</span></p>
+<h3>Heathrow Terminal 5: a system test that came too late</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Heathrow&#x27;s new Terminal 5 opened on <b>27 March 2008</b>. The baggage system and operations struggled from the first day.</li><li><b>Hundreds of flights</b> were cancelled over the following days and <b>tens of thousands of bags</b> were delayed.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>Components worked in testing, but <b>end-to-end testing with real staff and loads</b> was limited.</li><li>Staff training and familiarisation (socio-technical factors) were rushed.</li><li>No soft launch: the whole terminal went live at once.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which system-level tests were missing: performance, stress, acceptance?</li><li>How would a staged opening have changed the outcome?</li></ol></div>
+</div>
+<p class="src">Source: UK House of Commons Transport Committee, &#x27;The opening of Heathrow Terminal 5&#x27; (2008)</p>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l5-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 12 min</span> Activity: Plan system testing</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>System: Amity&#x27;s <b>online exam results portal</b>, used by 20,000 students on result day.</li><li><b>1.</b> Choose an integration strategy and justify it.</li><li><b>2.</b> Write two requirements-based tests and one scenario.</li><li><b>3.</b> Design one performance test and one stress test with numbers.</li></ul></div>
+<div><h4>Think about</h4><ul><li>Peak load: results announced at 10 am</li><li>Graceful degradation: a queue page vs crashing</li><li>Security: can a student see another&#x27;s marks?</li><li>Recovery: database fail-over</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> What is the difference between performance testing and stress testing?</p>
+<a class="btn small" href="module-4.html#l5-activity">Present the activity</a></details>
+</article><article class="case" id="case-4.6">
+<p class="case-top"><span class="ln">4.6</span><span class="pill teal">Case study · 2008</span><span class="lec-t">Test case design: black-box and white-box</span></p>
+<h3>Microsoft Zune: the leap-year boundary</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>On <b>31 December 2008</b> many Microsoft Zune 30 GB music players froze on start-up, all at once.</li><li>Day 366 of a leap year sent the clock code into an <b>infinite loop</b>. The devices recovered the next day.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>A classic <b>boundary value</b> failure: the last day of a leap year.</li><li>A test suite with dates such as 31 Dec of a leap year would have found it.</li><li>White-box: the loop had a path (days == 366) never executed in testing.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>List the boundary values for a &#x27;day of year&#x27; input.</li><li>Draw the loop&#x27;s flow graph and find the untested path.</li></ol></div>
+</div>
+<p class="src">Source: Widely reported, December 2008; the driver code was published and analysed online</p>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l6-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Individual · 14 min</span> Activity: Design the test cases</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li class="code-li"><code class="ln-code">def fare(age, is_student):</code><br><code class="ln-code">if age &lt; 5: return 0</code><br><code class="ln-code">if age &gt;= 60: return 20</code><br><code class="ln-code">if is_student: return 25</code><br><code class="ln-code">return 50</code></li><li><b>1.</b> List the equivalence partitions for age and the BVA values.</li><li><b>2.</b> Draw the flow graph and compute V(G) two ways.</li><li><b>3.</b> Write a basis set of test cases with expected outputs.</li></ul></div>
+<div><h4>Check your answers</h4><ul><li>Partitions: &lt;0 invalid, 0 to 4, 5 to 59, 60+</li><li>BVA: -1, 0, 4, 5, 59, 60</li><li>P = 3, so V(G) = 4</li><li>Tests: (3, F) → 0; (65, F) → 20; (20, T) → 25; (20, F) → 50</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> State three formulas for cyclomatic complexity.</p>
+<a class="btn small" href="module-4.html#l6-activity">Present the activity</a></details>
+</article><article class="case" id="case-4.7">
+<p class="case-top"><span class="ln">4.7</span><span class="pill teal">Case study · 2024</span><span class="lec-t">Test automation and module review</span></p>
+<h3>CrowdStrike: an update that skipped its safety net</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>On <b>19 July 2024</b> a faulty content update to CrowdStrike&#x27;s Falcon security software crashed about <b>8.5 million</b> Windows computers worldwide.</li><li>Airlines, banks and hospitals were disrupted; many machines needed manual repair.</li><li>A bug in an automated <b>content validator</b> let the bad update through, and it went to all customers at once.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>Automation is only as good as its checks: the validator itself was not fully tested.</li><li>No <b>staged rollout</b> (canary) to limit the blast radius.</li><li>CrowdStrike later added staged deployment and more testing.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Where in a CI pipeline should this have been stopped?</li><li>Why is a regression suite not enough on its own?</li></ol></div>
+</div>
+<p class="src">Source: CrowdStrike Root Cause Analysis (August 2024); Microsoft blog (July 2024)</p>
+<div class="actions tight"><a class="btn small primary" href="module-4.html#l7-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">CA-2 practice · 15 min</span> Activity: Module 4 short answers</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Answer in 4 to 6 lines each:</li><li><b>1.</b> Differentiate verification and validation; static and dynamic V&amp;V.</li><li><b>2.</b> Describe the inspection process and roles.</li><li><b>3.</b> What faults can automated static analysis detect?</li><li><b>4.</b> Compare top-down and bottom-up integration.</li><li><b>5.</b> For a function accepting ages 18 to 60, list EP and BVA tests; compute V(G) for a function with 3 if-statements.</li></ul></div>
+<div><h4>Marking cues</h4><ul><li>Q1: Boehm&#x27;s two questions</li><li>Q2: 6 steps; 5 roles</li><li>Q3: data, control, interface, I/O, storage</li><li>Q4: stubs vs drivers</li><li>Q5: 17, 18, 19, 59, 60, 61; V(G) = 4</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Which part of testing do you think is hardest to automate, and why?</p>
+<a class="btn small" href="module-4.html#l7-activity">Present the activity</a></details>
+</article></div></section><section class="wrap cases-mod" id="m5"><h2>Module 5 · Cost Estimation &amp; Maintenance</h2><div class="case-list"><article class="case" id="case-5.1">
+<p class="case-top"><span class="ln">5.1</span><span class="pill teal">Case study · 1979</span><span class="lec-t">Software productivity and size measures</span></p>
+<h3>Why IBM invented function points</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Allan Albrecht at IBM needed to compare productivity across application projects written in <b>different languages</b>.</li><li>Lines of code made high-level-language projects look <b>less productive</b>, even when they delivered faster.</li><li>He proposed <b>function points</b> (1979): count what the software does for users, not how long the code is.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>Shows the <b>LOC paradox</b> in practice.</li><li>Function points can be counted from <b>requirements</b>, before code exists.</li><li>Today&#x27;s FP standard is maintained by IFPUG and used in contracts and benchmarking.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Why would a client prefer paying by function points rather than LOC?</li><li>What can function points not capture?</li></ol></div>
+</div>
+<p class="src">Source: Albrecht, &#x27;Measuring Application Development Productivity&#x27;, IBM Applications Development Symposium (1979)</p>
+<div class="actions tight"><a class="btn small primary" href="module-5.html#l1-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Individual · 12 min</span> Activity: Count the function points</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>A <b>library system</b> has: 8 EI (avg), 5 EO (complex), 6 EQ (simple), 3 ILF (avg), 1 EIF (simple). The 14 adjustment factors sum to 35.</li><li><b>1.</b> Compute UFP.</li><li><b>2.</b> Compute VAF and FP.</li><li><b>3.</b> If productivity is 10 FP per PM, estimate effort.</li><li><b>4.</b> Give one reason FP is better than LOC for early estimation.</li></ul></div>
+<div><h4>Check</h4><ul><li>EI 8x4 = 32; EO 5x7 = 35; EQ 6x3 = 18; ILF 3x10 = 30; EIF 1x5 = 5</li><li>UFP = 120</li><li>VAF = 0.65 + 0.35 = 1.00; FP = 120</li><li>Effort = 12 PM</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Write the formula for adjusted function points.</p>
+<a class="btn small" href="module-5.html#l1-activity">Present the activity</a></details>
+</article><article class="case" id="case-5.2">
+<p class="case-top"><span class="ln">5.2</span><span class="pill teal">Case study · 2010</span><span class="lec-t">Estimation techniques</span></p>
+<h3>Queensland Health payroll: an estimate gone badly wrong</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Queensland Health (Australia) replaced its payroll system for about 78,000 staff. The new system went live in <b>March 2010</b>.</li><li>Thousands of staff were underpaid, overpaid or not paid.</li><li>A 2013 Commission of Inquiry put the total cost of fixing it at about <b>A$1.2 billion</b>, many times the original contract.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>Estimates were made with <b>incomplete requirements</b>: complex award rules were underestimated.</li><li>Pressure to go live (a <b>pricing and schedule</b> problem) beat readiness.</li><li>Bottom-up detail was missing; system-level costs (data migration, testing) were ignored.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which estimation technique would have exposed the risk earliest?</li><li>How does the cone of uncertainty apply here?</li></ol></div>
+</div>
+<p class="src">Source: Queensland Health Payroll System Commission of Inquiry report (Chesterman, 2013)</p>
+<div class="actions tight"><a class="btn small primary" href="module-5.html#l2-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 12 min</span> Activity: Estimate two ways</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Feature set: <b>hostel complaint app</b> (log complaint, assign to staff, track status, warden dashboard).</li><li><b>1.</b> Make a three-point LOC estimate for each of the four features and total it.</li><li><b>2.</b> Play one round of planning poker for &#x27;warden dashboard&#x27; (use fingers: 1, 2, 3, 5, 8).</li><li><b>3.</b> Which estimate do you trust more, and why?</li></ul></div>
+<div><h4>Reminder</h4><ul><li>S = (opt + 4 x likely + pess) / 6</li><li>Write assumptions down</li><li>In poker, highest and lowest explain first</li><li>Reconcile the two estimates</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Write the three-point (PERT) expected-value formula.</p>
+<a class="btn small" href="module-5.html#l2-activity">Present the activity</a></details>
+</article><article class="case" id="case-5.3">
+<p class="case-top"><span class="ln">5.3</span><span class="pill teal">Case study · 2001</span><span class="lec-t">Algorithmic cost modelling: COCOMO 81</span></p>
+<h3>COCOMO applied to Linux: &#x27;More Than a Gigabuck&#x27;</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>David A. Wheeler counted the source code of Red Hat Linux 7.1: <b>over 30 million</b> physical lines.</li><li>Using Basic COCOMO (organic mode), he estimated about <b>8,000 person-years</b> of effort, worth <b>over US$1 billion</b> at commercial rates.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>Shows COCOMO used on a <b>real, measured size</b> rather than a guess.</li><li>Raises calibration questions: open-source volunteers are not a single organic team.</li><li>His tool, SLOCCount, made this repeatable.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which COCOMO mode fits a distributed open-source project best?</li><li>What does the model leave out (testing by users, reuse)?</li></ol></div>
+</div>
+<p class="src">Source: D. A. Wheeler, &#x27;More Than a Gigabuck: Estimating GNU/Linux&#x27;s Size&#x27; (2001)</p>
+<div class="actions tight"><a class="btn small primary" href="module-5.html#l3-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Estimate with COCOMO</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li><b>1.</b> A college ERP module is estimated at <b>20 KLOC</b>, semi-detached. Compute E, D and average staff (Basic COCOMO).</li><li><b>2.</b> Using Intermediate COCOMO (a = 3.0, b = 1.12), the team is highly capable (ACAP 0.86) but reliability must be high (RELY 1.15). Compute EAF and E.</li><li><b>3.</b> Your manager wants it done in 6 months. What does the model say?</li></ul></div>
+<div><h4>Check</h4><ul><li>1: E = 3.0 x 20^1.12 ~ 86.1 PM</li><li>D = 2.5 x 86.1^0.35 ~ 11.9 months; staff ~ 7</li><li>2: EAF = 0.99; E ~ 85.1 PM</li><li>3: 6 months is about half the nominal schedule: unrealistic (next lecture: schedule compression)</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Write the Basic COCOMO equations for effort and development time.</p>
+<a class="btn small" href="module-5.html#l3-activity">Present the activity</a></details>
+</article><article class="case" id="case-5.4">
+<p class="case-top"><span class="ln">5.4</span><span class="pill teal">Case study · 1960s</span><span class="lec-t">COCOMO II, project duration and staffing</span></p>
+<h3>IBM OS/360: the origin of Brooks&#x27; law</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Fred Brooks managed the development of <b>OS/360</b>, IBM&#x27;s operating system for its new mainframe family.</li><li>The project ran late; adding programmers to catch up made it <b>later still</b>.</li><li>Brooks wrote up the lessons in <b>The Mythical Man-Month</b> (1975).</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>New staff need <b>training</b> by the people who are already behind.</li><li><b>Communication paths</b> grow as n(n-1)/2.</li><li>Some tasks <b>cannot be partitioned</b>: &#x27;nine women cannot make a baby in one month.&#x27;</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Use COCOMO to argue what happens when you compress a schedule by 25%.</li><li>When can adding people actually help?</li></ol></div>
+</div>
+<p class="src">Source: F. P. Brooks Jr., &#x27;The Mythical Man-Month&#x27; (1975; anniversary edition 1995)</p>
+<div class="actions tight"><a class="btn small primary" href="module-5.html#l4-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 12 min</span> Activity: The late project</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>A 10-person team is 2 months behind on a 12-month, 120 PM project. The manager proposes adding 6 new developers immediately.</li><li><b>1.</b> How many communication paths are there before and after?</li><li><b>2.</b> Using Brooks&#x27; law, list three effects of the plan.</li><li><b>3.</b> Propose two better options.</li></ul></div>
+<div><h4>Answers &amp; ideas</h4><ul><li>1: 45 paths → 120 paths</li><li>2: training load on seniors; more coordination; ramp-up time</li><li>3: reduce scope (MoSCoW), phase the release, add only experienced people to separable tasks, fix the process bottleneck</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> State Brooks&#x27; law and give one reason it holds.</p>
+<a class="btn small" href="module-5.html#l4-activity">Present the activity</a></details>
+</article><article class="case" id="case-5.5">
+<p class="case-top"><span class="ln">5.5</span><span class="pill teal">Case study · 1991 to today</span><span class="lec-t">Program evolution dynamics: Lehman&#x27;s laws</span></p>
+<h3>The Linux kernel: Lehman&#x27;s laws in action</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Linus Torvalds released Linux <b>0.01</b> in 1991 with about <b>10,000 lines</b> of code.</li><li>Today the kernel has <b>over 30 million lines</b>, with a new release every 9 to 10 weeks.</li><li>Thousands of developers contribute; maintainers review and <b>refactor</b> continuously.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Continuing change and growth:</b> new hardware and features every release.</li><li><b>Increasing complexity</b> is fought with active refactoring and strict review.</li><li><b>Conservation of familiarity:</b> a steady release rhythm limits change per release.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which Lehman laws does Linux confirm, and which might it break?</li><li>How does open-source development change the &#x27;organisational stability&#x27; law?</li></ol></div>
+</div>
+<p class="src">Source: Linux kernel release history (kernel.org); Linux Foundation kernel development reports</p>
+<div class="actions tight"><a class="btn small primary" href="module-5.html#l5-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 10 min</span> Activity: Spot the laws</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Match each observation to a Lehman law:</li><li><b>(a)</b> The college app had to add UPI, then DigiLocker, then dark mode to keep students happy.</li><li><b>(b)</b> After 5 years, nobody wants to touch the fee-calculation module.</li><li><b>(c)</b> The Android 14 update broke notifications and ratings dropped.</li><li><b>(d)</b> A release with 40 new features had twice the usual bug reports.</li><li><b>(e)</b> Doubling the team did not double the features shipped per year.</li></ul></div>
+<div><h4>Answers</h4><ul><li>(a) continuing growth (6) / continuing change (1)</li><li>(b) increasing complexity (2)</li><li>(c) declining quality (7)</li><li>(d) conservation of familiarity (5)</li><li>(e) organisational stability (4)</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> State Lehman&#x27;s first two laws.</p>
+<a class="btn small" href="module-5.html#l5-activity">Present the activity</a></details>
+</article><article class="case" id="case-5.6">
+<p class="case-top"><span class="ln">5.6</span><span class="pill teal">Case study · late 1990s</span><span class="lec-t">Software maintenance</span></p>
+<h3>Y2K: the largest maintenance project in history</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>Many systems stored years as <b>two digits</b>, so 2000 would read as 1900.</li><li>Organisations worldwide spent years fixing code before 1 January 2000. Estimates of the global cost ran to <b>hundreds of billions of US dollars</b>.</li><li>Indian IT firms did a large share of this remediation work, which helped the industry grow.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Adaptive maintenance</b> on an enormous scale: the environment (the calendar) changed.</li><li>Old design decisions (saving memory) became expensive later.</li><li>Few failures occurred, <b>because</b> the work was done.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Classify Y2K work as corrective, adaptive, perfective or preventive.</li><li>Which design decision today might be our &#x27;Y2K&#x27;? (Hint: the year 2038.)</li></ol></div>
+</div>
+<p class="src">Source: US Senate Special Committee on the Year 2000 Technology Problem, final report (2000)</p>
+<div class="actions tight"><a class="btn small primary" href="module-5.html#l6-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 12 min</span> Activity: Classify and plan</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>The canteen app has been live for a year. Change requests:</li><li><b>(a)</b> Wrong total when two coupons are applied · <b>(b)</b> Support iOS · <b>(c)</b> Add a &#x27;reorder favourite&#x27; button · <b>(d)</b> Split OrderService (900 lines) into smaller classes · <b>(e)</b> New FSSAI labelling rule · <b>(f)</b> App crashes on Android 15</li><li><b>1.</b> Classify each as corrective, adaptive, perfective or preventive.</li><li><b>2.</b> Prioritise them for the next release and justify.</li></ul></div>
+<div><h4>Answers</h4><ul><li>(a) corrective</li><li>(b) adaptive (or perfective, if seen as a new feature)</li><li>(c) perfective</li><li>(d) preventive</li><li>(e) adaptive (legal environment)</li><li>(f) adaptive / corrective</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name the four types of software maintenance.</p>
+<a class="btn small" href="module-5.html#l6-activity">Present the activity</a></details>
+</article><article class="case" id="case-5.7">
+<p class="case-top"><span class="ln">5.7</span><span class="pill teal">Case study · 2018</span><span class="lec-t">Evolution processes and legacy system evolution</span></p>
+<h3>TSB: a legacy migration that locked out customers</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>UK bank TSB moved millions of customer accounts from its former parent&#x27;s legacy platform to a new system in <b>April 2018</b>.</li><li>After the switch, up to <b>1.9 million</b> customers could not use online banking properly for weeks; some saw other people&#x27;s accounts.</li><li>The CEO resigned; regulators later fined TSB <b>£48.65 million</b> (2022).</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Replace</b> strategy chosen for a high-value system, with a single big-bang cut-over.</li><li>Testing and readiness checks were judged insufficient by the independent review.</li><li>A phased migration or re-engineering would have lowered risk.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Place the old platform on the business value / quality matrix.</li><li>Design a safer migration plan in three phases.</li></ol></div>
+</div>
+<p class="src">Source: Slaughter and May independent review for TSB (2019); FCA and PRA final notices (December 2022)</p>
+<div class="actions tight"><a class="btn small primary" href="module-5.html#l7-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">CA-3 practice · 15 min</span> Activity: Module 5 short answers</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Answer in 4 to 6 lines each:</li><li><b>1.</b> Compute FP: 12 EI avg, 8 EO avg, 6 EQ avg, 5 ILF avg, 2 EIF avg; adjustment sum = 40.</li><li><b>2.</b> Using Basic COCOMO, estimate E, D and staff for a 50 KLOC organic project.</li><li><b>3.</b> Explain Brooks&#x27; law and schedule compression.</li><li><b>4.</b> State any four of Lehman&#x27;s laws.</li><li><b>5.</b> Explain the types of maintenance and the four legacy system strategies.</li></ul></div>
+<div><h4>Marking cues</h4><ul><li>Q1: UFP = 48+40+24+50+14 = 176; FP = 176 x 1.05 = 184.8</li><li>Q2: E ~ 145.9 PM; D ~ 16.6 months; staff ~ 9</li><li>Q3: communication paths n(n-1)/2</li><li>Q4: change, complexity, growth, quality...</li><li>Q5: corrective/adaptive/perfective/preventive; matrix</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Which part of this module will be most useful when you plan your final-year project?</p>
+<a class="btn small" href="module-5.html#l7-activity">Present the activity</a></details>
+</article></div></section><section class="wrap cases-mod" id="m6"><h2>Module 6 · Project Management &amp; Process Improvement</h2><div class="case-list"><article class="case" id="case-6.1">
+<p class="case-top"><span class="ln">6.1</span><span class="pill teal">Case study · 2009 to 2016</span><span class="lec-t">Management activities and the 4 Ps</span></p>
+<h3>Aadhaar: managing a project for a billion people</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>The <b>UIDAI</b> was set up in 2009 to give every resident a unique ID. The first Aadhaar numbers were issued in <b>September 2010</b>.</li><li>Enrolment passed <b>one billion</b> people by 2016.</li><li>A small core team set standards; enrolment was carried out by many registrars and agencies.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>People:</b> a lean core team with outside experts; clear roles for partners.</li><li><b>Product:</b> a deliberately narrow scope: identity and authentication only.</li><li><b>Process and project:</b> open standards, phased rollout, measurable targets.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Map the programme to the 4 Ps.</li><li>Answer W5HH for the first year of Aadhaar.</li></ol></div>
+</div>
+<p class="src">Source: UIDAI annual reports; UIDAI press releases (2010, 2016)</p>
+<div class="actions tight"><a class="btn small primary" href="module-6.html#l1-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 10 min</span> Activity: Spot the failing project</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>A team of 6 is building a hostel management system. After 2 months:</li><li>The warden keeps adding features in WhatsApp messages · Nobody wrote down the scope · Two members switched from React to Angular mid-way · The deadline was set by the director without asking the team · One member has not attended a meeting in 3 weeks.</li><li><b>1.</b> Which of Pressman&#x27;s warning signs do you see?</li><li><b>2.</b> Which of the 4 Ps does each problem belong to?</li><li><b>3.</b> Suggest one corrective action per P.</li></ul></div>
+<div><h4>Hints</h4><ul><li>Scope creep → product</li><li>Technology switch → process / project</li><li>Unrealistic deadline → project</li><li>Absent member → people</li><li>Changes in WhatsApp → change control (Lecture 2.7)</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name the 4 Ps and one question each asks.</p>
+<a class="btn small" href="module-6.html#l1-activity">Present the activity</a></details>
+</article><article class="case" id="case-6.2">
+<p class="case-top"><span class="ln">6.2</span><span class="pill teal">Case study · 2010 onward</span><span class="lec-t">Project planning</span></p>
+<h3>UK Universal Credit: a plan reset many times</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>The UK began merging six welfare benefits into one, <b>Universal Credit</b>, in 2010, with full rollout planned for <b>2017</b>.</li><li>After early problems the programme was <b>reset in 2013</b>, moving to an agile, digital approach.</li><li>Moving all existing claimants has run well into the <b>2020s</b>.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>The original plan had fixed dates <b>before</b> requirements and risks were understood.</li><li>The reset replaced a single big plan with <b>incremental</b> release planning.</li><li>Milestones were redefined around working services, not documents.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which milestones in the original plan were not verifiable?</li><li>Would agile release planning have helped from day one?</li></ol></div>
+</div>
+<p class="src">Source: UK National Audit Office, &#x27;Rolling out Universal Credit&#x27; (2018) and earlier reports</p>
+<div class="actions tight"><a class="btn small primary" href="module-6.html#l2-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 12 min</span> Activity: Draft a plan outline</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>For your own semester project:</li><li><b>1.</b> Write the objective and two constraints.</li><li><b>2.</b> Define 4 milestones; mark which are deliverables.</li><li><b>3.</b> Make each milestone <b>verifiable</b> (what evidence shows it is done?).</li><li><b>4.</b> Will you plan plan-driven, agile, or hybrid? Why?</li></ul></div>
+<div><h4>Quality check</h4><ul><li>Is each milestone a yes/no fact?</li><li>Is there a date for each?</li><li>Is someone named as responsible?</li><li>Does one milestone check quality (review or test)?</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> What is the difference between a milestone and a deliverable?</p>
+<a class="btn small" href="module-6.html#l2-activity">Present the activity</a></details>
+</article><article class="case" id="case-6.3">
+<p class="case-top"><span class="ln">6.3</span><span class="pill teal">Case study · 2020</span><span class="lec-t">Project scheduling</span></p>
+<h3>Cyberpunk 2077: when the date beats the schedule</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>CD Projekt&#x27;s game was delayed three times in 2020 and released on <b>10 December 2020</b>.</li><li>Versions for older consoles had serious bugs and performance problems.</li><li>Sony <b>removed the game from its PlayStation Store</b> a week later and offered refunds.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>A fixed release date was treated as <b>unmovable</b> while the critical path kept growing.</li><li>Testing on older consoles was squeezed at the end (the 40-20-40 rule ignored).</li><li>Reports of long overtime (&#x27;crunch&#x27;) show schedule pressure on people.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which activities were probably on the critical path?</li><li>What would earned value have shown six months before release?</li></ol></div>
+</div>
+<p class="src">Source: CD Projekt investor statements (2020 to 2021); Sony PlayStation announcement (December 2020)</p>
+<div class="actions tight"><a class="btn small primary" href="module-6.html#l3-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Individual · 12 min</span> Activity: Find the critical path</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Activities (days, dependencies): <b>P</b> 3 (-) · <b>Q</b> 4 (P) · <b>R</b> 6 (P) · <b>S</b> 5 (Q) · <b>T</b> 2 (R, S) · <b>U</b> 3 (T)</li><li><b>1.</b> Draw the activity network.</li><li><b>2.</b> List all paths and their lengths.</li><li><b>3.</b> Identify the critical path and project duration.</li><li><b>4.</b> Compute the slack for R.</li></ul></div>
+<div><h4>Check</h4><ul><li>P-Q-S-T-U = 3+4+5+2+3 = 17</li><li>P-R-T-U = 3+6+2+3 = 14</li><li>Critical: P-Q-S-T-U, 17 days</li><li>R: ES 3; T starts day 12; LS(R) = 12 - 6 = 6; slack = 3</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> What is the critical path and why does it matter?</p>
+<a class="btn small" href="module-6.html#l3-activity">Present the activity</a></details>
+</article><article class="case" id="case-6.4">
+<p class="case-top"><span class="ln">6.4</span><span class="pill teal">Case study · 2019 to 2023</span><span class="lec-t">Risk management</span></p>
+<h3>Chandrayaan-2 to Chandrayaan-3: designing for failure</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>ISRO&#x27;s Chandrayaan-2 <b>Vikram lander</b> lost contact during its final descent in <b>September 2019</b>.</li><li>For Chandrayaan-3, ISRO adopted a <b>&#x27;failure-based design&#x27;</b>: plan for what could go wrong, not only for success.</li><li>Chandrayaan-3 landed near the Moon&#x27;s south pole on <b>23 August 2023</b>.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Risk identification</b> from a real failure: descent guidance, sensor errors, landing site size.</li><li><b>Mitigation:</b> larger landing zone, stronger legs, more fuel, more sensors and extra software checks.</li><li><b>Monitoring:</b> extensive simulation and testing of failure scenarios.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Build a risk table for the lander&#x27;s final descent.</li><li>Write one RMMM entry ISRO might have used.</li></ol></div>
+</div>
+<p class="src">Source: ISRO mission updates and press briefings (2019, 2023)</p>
+<div class="actions tight"><a class="btn small primary" href="module-6.html#l4-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 12 min</span> Activity: Build your risk table</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>For your own semester project:</li><li><b>1.</b> Identify 5 risks across at least 3 categories.</li><li><b>2.</b> Estimate probability and cost (use marks, days or rupees) and compute exposure.</li><li><b>3.</b> Sort by exposure and draw the cut-off line.</li><li><b>4.</b> Write an RMMM entry for the top risk.</li></ul></div>
+<div><h4>Prompts</h4><ul><li>People: exams, internships, illness</li><li>Technology: new framework, API limits</li><li>Requirements: mentor changes scope</li><li>Tools: laptop failure, free-tier limits</li><li>Estimation: underestimated testing</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Write the formula for risk exposure and explain each term.</p>
+<a class="btn small" href="module-6.html#l4-activity">Present the activity</a></details>
+</article><article class="case" id="case-6.5">
+<p class="case-top"><span class="ln">6.5</span><span class="pill teal">Case study · 2014 onward</span><span class="lec-t">Process and product quality, classification and measurement</span></p>
+<h3>DORA: measuring software delivery performance</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>The DevOps Research and Assessment (<b>DORA</b>) programme surveyed tens of thousands of professionals over several years.</li><li>It found four metrics that predict delivery performance: <b>deployment frequency, lead time for changes, change failure rate, time to restore service</b>.</li><li>The findings were published in the book <b>Accelerate</b> (2018).</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li>A modern example of <b>process measurement</b> linked to outcomes.</li><li>Shows the <b>GQM</b> idea: goal (deliver value safely), questions, then metrics.</li><li>High performers were faster <b>and</b> more stable: speed and quality are not opposites.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which DORA metric fits each of Sommerville&#x27;s three metric classes?</li><li>How would you collect these metrics for the canteen app?</li></ol></div>
+</div>
+<p class="src">Source: Forsgren, Humble &amp; Kim, &#x27;Accelerate&#x27; (2018); Google Cloud DORA reports</p>
+<div class="actions tight"><a class="btn small primary" href="module-6.html#l5-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Pairs · 12 min</span> Activity: Apply GQM</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Goal: <b>&#x27;Reduce the time from a bug report to its fix in the college app.&#x27;</b></li><li><b>1.</b> Write 3 questions that tell you whether the goal is being met.</li><li><b>2.</b> For each question, define one metric and how to collect it.</li><li><b>3.</b> Which process class (informal, managed, methodical, improving) does the team need to be in to use these metrics?</li></ul></div>
+<div><h4>Ideas</h4><ul><li>Q: How long until a bug is triaged?</li><li>M: median hours from report to assignment (issue tracker timestamps)</li><li>Q: Do fixes reopen?</li><li>M: % of fixes reopened within 14 days</li><li>Class: at least managed; improving if targets are set</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Name the three classes of process metrics.</p>
+<a class="btn small" href="module-6.html#l5-activity">Present the activity</a></details>
+</article><article class="case" id="case-6.6">
+<p class="case-top"><span class="ln">6.6</span><span class="pill teal">Case study · 2002 to 2004</span><span class="lec-t">Process analysis, modelling and process change</span></p>
+<h3>Microsoft Trustworthy Computing: changing a process</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>After serious worms and security flaws, Bill Gates sent a company-wide <b>&#x27;Trustworthy Computing&#x27; memo</b> in January 2002.</li><li>Windows development paused for a <b>security push</b>: engineers were trained and code was reviewed for security.</li><li>Microsoft then made its <b>Security Development Lifecycle (SDL)</b> mandatory in 2004.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Improvement identification:</b> security flaws traced to how software was built.</li><li><b>Change introduction and training:</b> whole teams trained before the new process.</li><li><b>Tuning:</b> SDL was refined over years and later published for others.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Map the story to the five stages of process change.</li><li>Why did training come before new tools?</li></ol></div>
+</div>
+<p class="src">Source: Bill Gates, &#x27;Trustworthy Computing&#x27; memo (15 January 2002); Microsoft SDL history</p>
+<div class="actions tight"><a class="btn small primary" href="module-6.html#l6-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">Groups of 4 · 14 min</span> Activity: Improve a process</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Current lab-submission process: students email code to the TA, the TA downloads and runs it by hand, marks are entered in a spreadsheet, feedback arrives after 3 weeks.</li><li><b>1.</b> Model the process as 5 to 7 activities with roles and deliverables.</li><li><b>2.</b> Identify two bottlenecks and one exception.</li><li><b>3.</b> Propose a change, then plan its introduction and training using the 5 stages.</li></ul></div>
+<div><h4>Ideas</h4><ul><li>Exception: student emails the wrong file</li><li>Bottleneck: manual run of every submission</li><li>Change: GitHub Classroom + autograder tests</li><li>Training: one demo lab; a FAQ</li><li>Tuning: adjust tests after first week</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> List the five stages of process change.</p>
+<a class="btn small" href="module-6.html#l6-activity">Present the activity</a></details>
+</article><article class="case" id="case-6.7">
+<p class="case-top"><span class="ln">6.7</span><span class="pill teal">Case study · 1980s to 2011</span><span class="lec-t">The CMMI process improvement framework</span></p>
+<h3>Space Shuttle software: a CMM Level 5 team</h3>
+<div class="case-cols">
+<div><h4>What happened</h4><ul><li>The team that wrote the Space Shuttle&#x27;s <b>on-board software</b> (about 420,000 lines) was one of the first rated at <b>CMM Level 5</b>.</li><li>A 1996 report described just <b>one error</b> found in each of the last three versions.</li><li>Every defect was analysed to fix the <b>process</b> that let it through.</li></ul></div>
+<div><h4>The software engineering lens</h4><ul><li><b>Optimizing (Level 5):</b> continuous improvement from quantitative feedback.</li><li>Heavy reviews, detailed specs and independent verification.</li><li>Very high cost per line: suitable for safety-critical software, not every product.</li></ul></div>
+<div class="disc"><h4>Discuss</h4><ol><li>Which CMMI level characteristics does this team show?</li><li>Would this process suit a start-up? Why or why not?</li></ol></div>
+</div>
+<p class="src">Source: C. Fishman, &#x27;They Write the Right Stuff&#x27;, Fast Company (1996)</p>
+<div class="actions tight"><a class="btn small primary" href="module-6.html#l7-case">Present this case</a></div>
+<details class="act"><summary><span class="pill gold">CA-3 practice · 15 min</span> Activity: Module 6 short answers</summary>
+<div class="act-body"><div><h4>Task</h4><ul><li>Answer in 4 to 6 lines each:</li><li><b>1.</b> Explain the 4 Ps of project management.</li><li><b>2.</b> Differentiate milestones and deliverables with examples.</li><li><b>3.</b> Find the critical path: A 4 (-), B 3 (A), C 5 (A), D 2 (B, C), E 3 (D).</li><li><b>4.</b> Explain risk exposure with an example and outline RMMM.</li><li><b>5.</b> Describe the five CMMI maturity levels.</li></ul></div>
+<div><h4>Marking cues</h4><ul><li>Q1: people, product, process, project</li><li>Q2: internal checkpoint vs customer item</li><li>Q3: A-C-D-E = 14 days; B has slack 2</li><li>Q4: RE = P x C; mitigate, monitor, manage</li><li>Q5: initial to optimizing</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> Which CMMI level best describes how your current project team works, and why?</p>
+<a class="btn small" href="module-6.html#l7-activity">Present the activity</a></details>
+</article><article class="case" id="case-6.8">
+<p class="case-top"><span class="ln">6.8</span><span class="pill gold">Discussion · 20 min</span><span class="lec-t">Contemporary developments in software engineering</span></p>
+<h3>Activity: What changes, and what stays?</h3>
+<div class="act-body"><div><h4>Task</h4><ul><li>Groups of 4 pick one trend and answer:</li><li><b>1.</b> Which course topics does it change most? (process, requirements, design, testing, management)</li><li><b>2.</b> Which principles stay the same?</li><li><b>3.</b> One skill you will learn this year because of it.</li></ul></div><div><h4>Discussion prompts</h4><ul><li>If AI writes the code, who is responsible for a failure? (Lecture 1.1)</li><li>Does DevOps remove the need for release testing?</li><li>Are Lehman&#x27;s laws still true for cloud services?</li><li>What would the 4 Ps look like for an AI-heavy team?</li></ul></div></div>
+<p class="exitq"><b>Exit check:</b> One sentence: which idea from this course will matter most in your first job?</p>
+<div class="actions tight"><a class="btn small primary" href="module-6.html#l8-activity">Present the activity</a></div>
+</article></div></section>
+</main>
+<footer class="site-foot"><p>CSE1006 Software Engineering · Amity University · Textbook: Pressman &amp; Maxim, 9th edition; reference: Sommerville, 10th edition</p></footer>
+
+</body></html>
